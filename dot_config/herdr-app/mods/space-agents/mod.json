@@ -1,1 +1,8 @@
-{ "place": "none", "title": "Spaces" }
+{
+  "place": "none",
+  "title": "Spaces",
+  "cloned_from": {
+    "name": "space-agents",
+    "version": "0.1.21"
+  }
+}

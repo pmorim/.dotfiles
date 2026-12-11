@@ -1,4 +1,4 @@
-{{- $mods := promptStringOnce . "herdr_mods" "Herdr mods to install (comma separated)" "claude-usage,filetree,my-git,palette-hint,space-agents,tabs-graph" -}}
+{{- $mods := promptStringOnce . "herdr_mods" "Herdr mods to install (comma separated)" "claude-usage,claude-resume,filetree,git-panel,palette-hint,space-agents,pane-header,sidebar-chrome" -}}
 {{- $skills := promptStringOnce . "claude_skills" "Claude skills to install (comma separated)" "unslop" -}}
 [data]
   herdr_mods = {{ splitList "," $mods | toJson }}

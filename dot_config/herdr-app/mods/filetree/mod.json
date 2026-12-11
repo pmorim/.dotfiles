@@ -1,1 +1,11 @@
-{ "place": "none", "overlay": { "width": 210, "height": 206 } }
+{
+  "place": "none",
+  "overlay": {
+    "width": 210,
+    "height": 206
+  },
+  "cloned_from": {
+    "name": "filetree",
+    "version": "0.1.21"
+  }
+}

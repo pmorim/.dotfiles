@@ -1,1 +1,7 @@
-{ "place": "none" }
+{
+  "place": "none",
+  "cloned_from": {
+    "name": "palette-hint",
+    "version": "0.1.21"
+  }
+}

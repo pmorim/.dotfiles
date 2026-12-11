@@ -46,7 +46,7 @@ const base = (path) => path.replace(/\/+$/, "").split("/").pop();
 const FALLBACK = 60000;
 
 const SPARK = "mods/space-agents/spark.svg";
-const BRANCH = "mods/workspace-chrome/branch.svg";
+const BRANCH = "mods/sidebar-chrome/branch.svg";
 const BOT = "mods/space-agents/bot.svg";
 const SUBAGENT = "mods/space-agents/subagent.svg";
 const CPU = "mods/space-agents/cpu.svg";
@@ -533,17 +533,17 @@ export default class SpaceAgents extends View {
           localStorage.setItem("machines.folded", JSON.stringify([...this.machinesFolded]));
           cx.notify();
         })
-        .child(svg(`mods/workspace-chrome/${m ? "server" : "monitor"}.svg`).size(13).flex_none())
+        .child(svg(`mods/sidebar-chrome/${m ? "server" : "monitor"}.svg`).size(13).flex_none())
         .when(!collapsed, (el) => el.child(div().flex_1().truncate().child(m ?? "This computer"))
           .when(!connected, (el) => el.child(div().flex_none().child((machine?.state ?? "asleep").replace(/_/g, " "))))
           .when(connected, (el) => el.child(div().id(`machine-add-${m ?? "local"}`).flex_none().px(4).rounded(4).hover((s) => s.bg(t.hover).text_color(t.foreground))
             .on_click((_e, cx) => { cx.stop_propagation(); run("space.new", m ? { machine: m } : {}); }).child("+")))
           .child(div().size(6).rounded(3).flex_none().bg(connected ? t.ansi2 : t.dim))
-          .child(svg(`mods/workspace-chrome/chevron-${folded ? "right" : "down"}.svg`).size(11).flex_none()));
+          .child(svg(`mods/sidebar-chrome/chevron-${folded ? "right" : "down"}.svg`).size(11).flex_none()));
       const empty = h_flex().id(`machine-new-${m ?? "local"}`).h(28).flex_none().px(8).gap(7).items_center().rounded(7)
         .text_size(12).text_color(t.dim).hover((s) => s.bg(t.hover).text_color(t.foreground))
         .on_click(() => run("space.new", m ? { machine: m } : {}))
-        .child(svg("mods/workspace-chrome/plus.svg").size(12)).when(!collapsed, (el) => el.child("New space"));
+        .child(svg("mods/sidebar-chrome/plus.svg").size(12)).when(!collapsed, (el) => el.child("New space"));
       return [head, ...(folded ? [] : mine.length ? cards(mine) : [loading(m) ? loadingRow(m) : empty])];
     });
   }
@@ -596,7 +596,7 @@ export default class SpaceAgents extends View {
       })))
       .when(clash.length > 0, (el) => el.child(h_flex().id(`clash-${id}`).flex_none().gap(3).items_center().text_color(t.ansi3)
         .tooltip(`Also changed in another worktree: ${clash.slice(0, 6).join(", ")}${clash.length > 6 ? ` and ${clash.length - 6} more` : ""}`)
-        .child(svg("mods/workspace-chrome/git-compare.svg").size(11).flex_none()).child(String(clash.length))));
+        .child(svg("mods/sidebar-chrome/git-compare.svg").size(11).flex_none()).child(String(clash.length))));
   }
 
   confirmingPush(id) {
@@ -647,7 +647,7 @@ export default class SpaceAgents extends View {
       .on_click((_e, cx) => cx.stop_propagation())
       .when(!open && Boolean(top) && top !== "idle", (el) => el.child(this.status(t, { status: top }, true)))
       .when(!open, (el) => el.child(String(count)))
-      .child(div().w(18).flex_none().flex().items_center().justify_center().child(svg(`mods/workspace-chrome/chevron-${open ? "down" : "right"}.svg`).size(11).flex_none()));
+      .child(div().w(18).flex_none().flex().items_center().justify_center().child(svg(`mods/sidebar-chrome/chevron-${open ? "down" : "right"}.svg`).size(11).flex_none()));
   }
 
   // A card's rows. A lone space is its header with its agents on a line below it. With worktrees, the project is a header
@@ -731,7 +731,7 @@ export default class SpaceAgents extends View {
 
   // The 12px badge for a status: a ring while idle, a spinning arc while working, a filled disc with a check when done, with a bang when blocked.
   statusMark(status, t, spin = true) {
-    if (status === "working") return (spin ? svg("mods/workspace-chrome/spinner.svg").spin(900) : svg("mods/workspace-chrome/spinner.svg")).size(12).flex_none().text_color(t.working);
+    if (status === "working") return (spin ? svg("mods/sidebar-chrome/spinner.svg").spin(900) : svg("mods/sidebar-chrome/spinner.svg")).size(12).flex_none().text_color(t.working);
     const color = status === "blocked" ? t.blocked : status === "done" ? t.done : t.idle ?? t.dim;
     return svg(`${STATUS}/${status === "blocked" || status === "done" ? status : "idle"}.svg`).size(12).flex_none().text_color(color);
   }
@@ -1098,7 +1098,7 @@ export default class SpaceAgents extends View {
       .child(h_flex().h(38).pl(16).pr(10).flex_none().items_center().justify_between().gap(6).text_size(12).font_medium().text_color(t.muted)
         .when(!collapsed, (el) => el.child(div().flex_none().child("Spaces")).child(this.fleet(t, fleetCounts(tree, waiting, this.all, this.listed))))
         .child(div().id("space-new").size(26).flex_none().flex().items_center().justify_center().rounded(6).hover((s) => s.bg(t.hover).text_color(t.foreground))
-          .on_click(() => run("space.new")).child(svg("mods/workspace-chrome/plus.svg").size(14))))
+          .on_click(() => run("space.new")).child(svg("mods/sidebar-chrome/plus.svg").size(14))))
       .child(v_flex().id("space-list").flex_1().min_h(0).px(8).pb(14).overflow_y_scrollbar().mode("always")
         .children([...this.inboxRows(waiting, t), ...this.grouped(t, collapsed, rows, tree), ...this.noSpaceRows(t, collapsed, tree)]))
       .when(collapsed, (el) => el.child(h_flex().h(28).flex_none().items_center().justify_center()

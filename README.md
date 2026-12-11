@@ -33,11 +33,15 @@ Only things I wrote are here. Anything an app ships, generates or rewrites stays
 | Mod | Role |
 |---|---|
 | `filetree` | IDE-style file tree with git status, search and Material Icon Theme icons |
-| `my-git` | Git panel: changes, commit graph with actions, stash and review |
+| `git-panel` | Git panel: changes, commit graph with actions, stash and review |
 | `claude-usage` | Claude plan usage and limits |
 | `space-agents` | One sidebar list of spaces with their agents grouped by status |
-| `tabs-graph` | Tab bar, cloned from Herdr's `tabs` mod |
 | `palette-hint` | Shows the command palette shortcut |
+| `claude-resume` | Floating button to resume a Claude session |
+| `pane-header` | Pane header with split, zoom and close |
+| `sidebar-chrome` | Sidebar brand header and footer |
+
+The `workbench` layout puts them together. It is a template: `run`, `tickets`, `pull-requests` and `tab-bar` are work related, so they are not tracked here. The layout only includes them when they are in `herdr_mods`, and falls back to Herdr's `tabs` otherwise.
 
 ## Install
 
@@ -65,7 +69,7 @@ The answers from `init` live in `~/.config/chezmoi/chezmoi.toml`, outside the re
 
 ```toml
 [data]
-  herdr_mods = ["filetree", "my-git"]
+  herdr_mods = ["filetree", "git-panel"]
   claude_skills = ["unslop"]
 ```
 
@@ -103,7 +107,7 @@ A scanner can't tell that a hostname or project name is private. Read `git diff 
 
 - `filetree` is a port of [claude-code-filetree](https://github.com/data-goblin/claude-code-filetree) by Kurt Buhler (MIT) and bundles [Material Icon Theme](https://github.com/material-extensions/vscode-material-icon-theme) icons (MIT).
 - `space-agents` is a changed copy of Herdr's shipped `spaces` and `agents` mods (Apache-2.0, see its `NOTICE.md`).
-- `my-git` is a clone of Herdr's shipped `git` mod, with a reworked graph tab.
-- `tabs-graph` is a clone of Herdr's `tabs` mod.
+- `git-panel` is a clone of Herdr's `git` mod, with a reworked graph tab.
+- `pane-header` and `sidebar-chrome` are clones of Herdr's `pane` and `workspace-chrome` mods.
 
 Each mod keeps its own license files.
