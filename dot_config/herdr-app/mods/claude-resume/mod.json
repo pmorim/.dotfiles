@@ -1,0 +1,9 @@
+{
+  "place": "none",
+  "title": "Claude resume",
+  "version": "0.2.0",
+  "cloned_from": {
+    "name": "claude-resume",
+    "version": "0.1.21"
+  }
+}
