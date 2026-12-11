@@ -58,15 +58,6 @@ export class StatusStrip {
   pull(cx) { cx.spawn((cx) => this.write("pull", ops.pull, cx)); }
   push(cx) { cx.spawn((cx) => this.write("push", this.info?.upstream ? ops.push : ops.publish, cx)); }
 
-  openInVSCode(cx) {
-    if (!this.root) return;
-    cx.spawn(async (cx) => {
-      try { await exec("open", ["-a", "Visual Studio Code", this.root]); }
-      catch (e) { this.error = String(e.message ?? e); }
-      cx.notify();
-    });
-  }
-
   button(id, glyph, label, tip, t, action, busy, disabled) {
     return h_flex().id(id).h(24).px(label ? 7 : 5).gap(5).flex_none().items_center().rounded(6).text_size(11).text_color(disabled ? t.dim : t.muted).tooltip(tip)
       .when(!disabled, (e) => e.cursor_pointer().hover((s) => s.bg(t.hover)).on_click((_e, cx) => action(cx)))
@@ -87,7 +78,6 @@ export class StatusStrip {
         .child(this.button("git-fetch", "cloud-download", "", "Fetch", t, (cx) => this.fetch(cx), busy("fetch"), Boolean(this.op)))
         .child(this.button("git-pull", "arrow-down", "", "Pull", t, (cx) => this.pull(cx), busy("pull"), Boolean(this.op) || !i.upstream))
         .child(this.button("git-push", "arrow-up", i.upstream ? "" : "Publish", i.upstream ? "Push" : "Publish branch", t, (cx) => this.push(cx), busy("push"), Boolean(this.op) || !i.hasCommits || i.detached)))
-      .when(Boolean(this.root) && !this.on, (e) => e.child(this.button("git-vscode", "code", "", "Open worktree in VS Code", t, (cx) => this.openInVSCode(cx))))
       .child(refresh);
     return v_flex().flex_none()
       .child(strip)
