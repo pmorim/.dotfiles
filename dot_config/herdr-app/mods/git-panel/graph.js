@@ -237,8 +237,8 @@ export class GraphTab {
     const pill = h_flex().id(id).flex_none().max_w(170).gap(3).items_center().px(6).rounded(9).text_size(11)
       .tooltip(WHERE[ref.local && ref.remote ? "both" : ref.local ? "local" : "remote"]);
     return (head ? pill.bg(c).font_semibold() : pill.border_1().border_color(ref.kind === "remote" ? t.border : `${c}88`).bg(ref.kind === "remote" ? t.background : `${c}2e`))
-      .when(Boolean(ref.local), (e) => e.child(svg("mods/my-git/local.svg").flex_none().size(10).text_color(fg)))
-      .when(Boolean(ref.remote), (e) => e.child(svg("mods/my-git/cloud.svg").flex_none().size(10).text_color(fg)))
+      .when(Boolean(ref.local), (e) => e.child(svg("mods/git-panel/local.svg").flex_none().size(10).text_color(fg)))
+      .when(Boolean(ref.remote), (e) => e.child(svg("mods/git-panel/cloud.svg").flex_none().size(10).text_color(fg)))
       .child(div().min_w(0).truncate().text_color(fg).child(ref.name))
       .when(Boolean(ref.pr), (e) => e.child(div().flex_none().font_semibold().text_color(fg).child(`#${ref.pr?.number}`)));
   }
@@ -264,9 +264,9 @@ export class GraphTab {
       .children(shown.map((ref) => this.pill({ ...ref, pr: this.pr(ref) }, c, t, `ref-${row.hash}-${ref.name}`)))
       .when(row.refs.length > shown.length, (e) => e.child(div().flex_none().text_size(11).text_color(t.dim).child(`+${row.refs.length - shown.length}`)))
       .when(Boolean(CHECKS[ci]), (e) => e.child(div().id(`ci-${row.hash}`).flex_none().tooltip(CHECKS[ci].tip)
-        .child(svg(`mods/pulls/ci-${ci}.svg`).size(12).text_color(t[CHECKS[ci].color]))))
+        .child(svg(`mods/pull-requests/ci-${ci}.svg`).size(12).text_color(t[CHECKS[ci].color]))))
       .child(div().flex_1().min_w(0).truncate().text_size(12).text_color(row.parents.length > 1 ? t.muted : t.foreground).when(row.head, (e) => e.font_semibold()).child(row.subject))
-      .when(row.ahead, (e) => e.child(svg("mods/my-git/arrow-up.svg").flex_none().size(11).text_color(t.accent)))
+      .when(row.ahead, (e) => e.child(svg("mods/git-panel/arrow-up.svg").flex_none().size(11).text_color(t.accent)))
       .child(div().flex_none().text_size(11).text_color(t.dim).child(ago(row.date)));
   }
 
@@ -294,7 +294,7 @@ export class GraphTab {
     setShared("git.selection", { root: this.root, on: this.on, path: file.path, status: file.status, fresh: false, scope: "commit", base: this.details?.base ?? `${sha}^`, head: sha, label: sha.slice(0, 7) });
     const tabs = spaces().find((x) => x.active)?.tabs ?? [], existing = panes().find((p) => p.mod === "git" && tabs.some((x) => x.id === p.tab));
     if (existing) run("tab.select", { id: existing.tab });
-    else run("tab.new", { name: "Diff", mod: "my-git", props: { view: "review" } });
+    else run("tab.new", { name: "Diff", mod: "git", props: { view: "review" } });
     cx.notify();
   }
 

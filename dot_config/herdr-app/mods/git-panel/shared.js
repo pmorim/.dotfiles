@@ -1,6 +1,6 @@
 import { svg } from "gpui-kit";
 
-export const icon = (name, size, color) => svg(`mods/my-git/${name}.svg`).size(size).flex_none().text_color(color);
+export const icon = (name, size, color) => svg(`mods/git-panel/${name}.svg`).size(size).flex_none().text_color(color);
 
 export function ago(ms) {
   const s = Math.max(0, Math.floor((Date.now() - ms) / 1000));

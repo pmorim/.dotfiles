@@ -5,7 +5,7 @@ import { READ } from "./diff.js";
 import { icon } from "./shared.js";
 import * as ops from "./ops.js";
 
-const SPINNER = "mods/workspace-chrome/spinner.svg";
+const SPINNER = "mods/sidebar-chrome/spinner.svg";
 
 export class StatusStrip {
   init(cx, onChange) {

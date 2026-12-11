@@ -300,7 +300,7 @@ export class ReviewTab {
         .when(this.diff.length > 0, (e) => e.child(div().flex_none().text_size(11).text_color(t.ansi2).child(`+${add}`)).child(div().flex_none().text_size(11).text_color(t.ansi1).child(`−${del}`)))
         .child(nav("review-prev", "arrow-up", "Previous file", -1, at > 0)).child(nav("review-next", "arrow-down", "Next file", 1, at >= 0 && at < files.length - 1))
         .when(Boolean(props()?.overlay), (e) => e.child(div().id("review-close").tooltip("Close").p(5).rounded(6).cursor_pointer().hover((s) => s.bg(t.hover)).on_mouse_down("left", stop).on_click(() => closeOverlay(props().overlay))
-          .child(svg("mods/workspace-chrome/x.svg").size(13).text_color(t.muted)))))
+          .child(svg("mods/sidebar-chrome/x.svg").size(13).text_color(t.muted)))))
       .child(h_flex().h(24).flex_none().border_b(1).border_color(t.border).text_size(11).text_color(t.dim)
         .child(this.fit(div().min_w(0), "l").overflow_hidden().px(this.empty === "l" ? 6 : 14).flex().items_center().truncate().child(labels[0]))
         .child(div().w(1).h_full().flex_none().bg(t.border))

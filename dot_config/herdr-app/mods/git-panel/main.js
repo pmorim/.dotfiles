@@ -13,7 +13,7 @@ import { menuBody, openInEditor } from "./menu.js";
 import * as ops from "./ops.js";
 
 const STATUS_COLOR = { A: "ansi2", D: "ansi1", U: "ansi3", M: "blocked" };
-const SPINNER = "mods/workspace-chrome/spinner.svg";
+const SPINNER = "mods/sidebar-chrome/spinner.svg";
 const sum = (list, k) => list.reduce((n, f) => n + f[k], 0);
 
 export default class Git extends View {
@@ -388,7 +388,7 @@ export default class Git extends View {
     setShared("git.selection", sel);
     const tabs = spaces().find((x) => x.active)?.tabs ?? [], existing = panes().find((p) => p.mod === "my-git" && tabs.some((x) => x.id === p.tab));
     if (existing) run("tab.select", { id: existing.tab });
-    else run("tab.new", { name: "Diff", mod: "my-git", props: { view: "review" } });
+    else run("tab.new", { name: "Diff", mod: "git", props: { view: "review" } });
     cx.notify();
   }
 
@@ -440,7 +440,7 @@ export default class Git extends View {
     const t = theme(), changes = this.tab === "changes";
     const empty = this.error || (this.loading ? "Loading changes…" : this.root ? (this.scope === "branch" ? "No changes on this branch" : "No uncommitted changes") : "No folder");
     const refresh = div().id("git-refresh").flex_none().p(5).rounded(6).cursor_pointer().hover((s) => s.bg(t.hover)).tooltip("Refresh").on_click((_e, cx) => { this.refresh(cx); this.graph.refresh?.(cx); })
-      .child(this.loading ? svg(SPINNER).size(13).text_color(t.working).spin(900) : svg("mods/my-git/refresh.svg").size(13).text_color(t.muted));
+      .child(this.loading ? svg(SPINNER).size(13).text_color(t.working).spin(900) : svg("mods/git-panel/refresh.svg").size(13).text_color(t.muted));
     return v_flex().id("git").size_full().min_h(0).rounded(10).overflow_hidden().bg(t.background).border_1().border_color(t.border).text_color(t.foreground).text_size(13).track_focus(this.handle)
       .on_key_down((e, cx) => {
         if (e.key !== "escape") return;
